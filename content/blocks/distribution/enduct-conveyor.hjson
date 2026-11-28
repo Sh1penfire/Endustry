@@ -1,0 +1,12 @@
+type: Conveyor
+name: "Enduct Conveyor"
+description: "An armored End-forged transport duct combining Erekir-style void-plated shielding with classic Serpulo belt mechanics."
+health: 75
+speed: 0.06
+displayedSpeed: 8.4
+# Placeholder cost & unlock until Core: End and Endore are added in Phase 1
+requirements: [
+  copper/1
+]
+category: distribution
+alwaysUnlocked: true

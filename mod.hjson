@@ -1,0 +1,11 @@
+name: "endustry"
+displayName: "[#b86bff]Endustry[]"
+author: "Endustry Team"
+description: '''
+Step into the abyss. Endustry brings the alien, desolate, and heavily resource-rich atmosphere of Minecraft's End dimension to Mindustry.
+Rebuild, automate, and defend in a gravity-defying void where energy, genetics, and alien flora collide.
+'''
+version: "0.1.0"
+minGameVersion: "136"
+hasScripts: false
+hidden: false

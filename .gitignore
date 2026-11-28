@@ -1,0 +1,16 @@
+# Mod archive builds
+*.zip
+
+# Local tooling & reference images
+tools/
+*.jpg
+*.jpeg
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / IDE / temporary files
+.DS_Store
+Thumbs.db
+.system_generated/
