@@ -1,0 +1,6 @@
+type: OreBlock
+itemDrop: endore
+variants: 3
+oreDefault: true
+oreThreshold: 0.81
+oreScale: 23.47

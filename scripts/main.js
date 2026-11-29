@@ -1,0 +1,74 @@
+// ==============================================================================
+// Endustry - Natural World Generation Helper (Endore & Endoflurin)
+// ==============================================================================
+
+var Simplex = Packages.arc.util.noise.Simplex;
+
+function getBlock(name) {
+    return Vars.content.block("endustry-" + name) || Vars.content.block(name);
+}
+
+function populateEndustryResources() {
+    if (Vars.world == null || Vars.state == null || Vars.state.isEditor()) return;
+
+    var oreEndore = getBlock("ore-endore");
+    var shallowFlurin = getBlock("shallow-endoflurin");
+    var deepFlurin = getBlock("deep-endoflurin");
+    if (oreEndore == null || shallowFlurin == null || deepFlurin == null) return;
+
+    var w = Vars.world.width();
+    var h = Vars.world.height();
+    var hasEndore = false;
+    var hasFlurin = false;
+
+    // Check if the map already contains Endustry resources
+    for (var x = 0; x < w && (!hasEndore || !hasFlurin); x++) {
+        for (var y = 0; y < h; y++) {
+            var tile = Vars.world.tile(x, y);
+            if (tile == null) continue;
+            if (tile.overlay() == oreEndore) hasEndore = true;
+            if (tile.floor() == shallowFlurin || tile.floor() == deepFlurin) hasFlurin = true;
+            if (hasEndore && hasFlurin) break;
+        }
+    }
+
+    if (hasEndore && hasFlurin) return;
+
+    var seed = Math.floor(Math.random() * 1000000);
+    for (var tx = 3; tx < w - 3; tx++) {
+        for (var ty = 3; ty < h - 3; ty++) {
+            var t = Vars.world.tile(tx, ty);
+            if (t == null || t.solid() || t.build != null) continue;
+
+            var floor = t.floor();
+            if (floor == null) continue;
+
+            // Scatter medium-sized natural Endoflurin pools on non-liquid floors
+            if (!hasFlurin && !floor.isLiquid) {
+                var nPool = Simplex.noise2d(seed + 17, 3, 0.45, 1.0 / 42.0, tx, ty);
+                if (nPool > 0.68) {
+                    t.setFloor(nPool > 0.74 ? deepFlurin : shallowFlurin);
+                    continue;
+                }
+            }
+
+            // Scatter natural Endore veins if the map doesn't already have them
+            if (!hasEndore && !floor.isLiquid && t.overlay() == Blocks.air) {
+                var nOre = Simplex.noise2d(seed + 53, 2, 0.5, 1.0 / 23.47, tx, ty);
+                if (nOre > 0.81) {
+                    t.setOverlay(oreEndore);
+                }
+            }
+        }
+    }
+
+    Log.info("[Endustry] Populated natural Endore & Endoflurin deposits.");
+}
+
+Events.on(EventType.WorldLoadEvent, cons(function(e) {
+    try {
+        populateEndustryResources();
+    } catch (err) {
+        Log.err("[Endustry] Failed to populate natural resources: " + err);
+    }
+}));

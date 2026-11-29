@@ -12,9 +12,16 @@ hasPower: false
 hasLiquids: true
 liquidCapacity: 15
 liquidBoostIntensity: 1.5
-// Note: endoflurin liquid booster & endore requirements will be wired once those content files are added.
+consumes: {
+  liquid: {
+    liquid: endoflurin
+    amount: 0.08
+    optional: true
+    booster: true
+  }
+}
 requirements: [
-  copper/20
+  endore/20
 ]
 category: production
 alwaysUnlocked: true

@@ -1,0 +1,9 @@
+type: Floor
+name: "Deep Endoflurin"
+isLiquid: true
+liquidDrop: endoflurin
+liquidMultiplier: 1.5
+drownTime: 180
+speedMultiplier: 0.3
+variants: 0
+cacheLayer: water
