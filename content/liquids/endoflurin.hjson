@@ -1,7 +1,7 @@
 type: liquid
 name: "Endoflurin"
 description: "A cool, dense End-dimension fluid that enhances drill and turret performance."
-color: "54988a"
+color: "a66be3"
 heatCapacity: 0.6
 viscosity: 0.5
 temperature: 0.35

@@ -72,3 +72,54 @@ Events.on(EventType.WorldLoadEvent, cons(function(e) {
         Log.err("[Endustry] Failed to populate natural resources: " + err);
     }
 }));
+
+function setupEndofluricPump() {
+    var pump = getBlock("endofluric-pump");
+    if (pump == null) return;
+
+    var PumpBuild = Packages.mindustry.world.blocks.production.Pump.PumpBuild;
+    pump.buildType = prov(function() {
+        return extend(PumpBuild, pump, {
+            _rotAngle: 0,
+            updateTile: function() {
+                this.super$updateTile();
+                if (this.efficiency > 0) {
+                    this._rotAngle += Time.delta * 2.5 * this.efficiency;
+                }
+            },
+            draw: function() {
+                this.super$draw();
+                var rot = Core.atlas.find("endustry-endofluric-pump-rotator");
+                if (rot != null && rot.found()) {
+                    Draw.z(Layer.blockOver);
+                    Draw.rect(rot, this.x, this.y, this._rotAngle);
+                    Draw.reset();
+                }
+            }
+        });
+    });
+}
+
+function setupEndervineGenerator() {
+    var gen = getBlock("endervine-generator");
+    if (gen == null) return;
+
+    var GenBuild = Packages.mindustry.world.blocks.power.ConsumeGenerator.ConsumeGeneratorBuild;
+    gen.buildType = prov(function() {
+        return extend(GenBuild, gen, {
+            getPowerProduction: function() {
+                var base = this.super$getPowerProduction();
+                return base * (1 + this.optionalEfficiency);
+            }
+        });
+    });
+}
+
+Events.on(EventType.ClientLoadEvent, cons(function(e) {
+    try {
+        setupEndofluricPump();
+        setupEndervineGenerator();
+    } catch (err) {
+        Log.err("[Endustry] Failed to setup custom blocks: " + err);
+    }
+}));

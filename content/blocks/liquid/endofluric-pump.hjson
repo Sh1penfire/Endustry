@@ -1,0 +1,13 @@
+type: Pump
+name: "Endofluric Pump"
+description: "A self-driven 2x2 End-forged rotary pump. Extracts Endoflurin and other fluids without requiring external power."
+size: 2
+health: 220
+pumpAmount: 0.085
+liquidCapacity: 40
+hasPower: false
+requirements: [
+  endore/25
+]
+category: liquid
+alwaysUnlocked: true

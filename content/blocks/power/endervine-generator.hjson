@@ -1,0 +1,41 @@
+type: ConsumeGenerator
+name: "Endervine Generator"
+description: "Burns raw Endore to generate power. Output is boosted when supplied with Endoflurin."
+size: 2
+health: 320
+hasPower: true
+hasItems: true
+hasLiquids: true
+itemCapacity: 10
+liquidCapacity: 20
+itemDuration: 120
+powerProduction: 5.5
+consumes: {
+  items: [
+    endore/1
+  ]
+  liquid: {
+    liquid: endoflurin
+    amount: 0.1
+    optional: true
+    booster: true
+  }
+}
+drawer: {
+  type: DrawMulti
+  drawers: [
+    {
+      type: DrawDefault
+    }
+    {
+      type: DrawGlowRegion
+      suffix: "-glow"
+      color: "a66be3"
+    }
+  ]
+}
+requirements: [
+  endore/35
+]
+category: power
+alwaysUnlocked: true
