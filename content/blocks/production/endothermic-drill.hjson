@@ -1,0 +1,21 @@
+type: Drill
+name: "Endothermic Drill"
+description: "An Erekir-style rotary mining drill infused with soft End-energy conduits. Extracts foundational End-dimension ores."
+size: 2
+tier: 2
+health: 260
+drillTime: 240
+warmupSpeed: 0.02
+rotateSpeed: 3.5
+drawMineItem: true
+hasPower: false
+hasLiquids: true
+liquidCapacity: 15
+liquidBoostIntensity: 1.5
+// Note: endoflurin liquid booster & endore requirements will be wired once those content files are added.
+requirements: [
+  copper/20
+]
+category: production
+alwaysUnlocked: true
+research: enduct-conveyor
