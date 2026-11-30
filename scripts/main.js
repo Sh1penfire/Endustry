@@ -115,10 +115,23 @@ function setupEndervineGenerator() {
     });
 }
 
+function applyCustomIcons() {
+    var iconBlocks = ["endofluric-pump", "endospectrum"];
+    for (var i = 0; i < iconBlocks.length; i++) {
+        var b = getBlock(iconBlocks[i]);
+        var full = Core.atlas.find("endustry-" + iconBlocks[i] + "-full");
+        if (b != null && full != null && full.found()) {
+            b.uiIcon = full;
+            b.fullIcon = full;
+        }
+    }
+}
+
 Events.on(EventType.ClientLoadEvent, cons(function(e) {
     try {
         setupEndofluricPump();
         setupEndervineGenerator();
+        applyCustomIcons();
     } catch (err) {
         Log.err("[Endustry] Failed to setup custom blocks: " + err);
     }

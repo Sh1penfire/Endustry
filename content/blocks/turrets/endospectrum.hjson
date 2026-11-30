@@ -1,0 +1,92 @@
+type: ItemTurret
+name: "Endospectrum"
+description: "A 2x2 burst turret forged from End-slate. Fires rapid volleys of Endore or piercing End Shards, cooled by Endoflurin."
+size: 2
+health: 680
+range: 190
+reload: 38
+recoil: 2.0
+recoilTime: 12
+cooldownTime: 20
+heatColor: "6caea0"
+inaccuracy: 4
+rotateSpeed: 6
+shootSound: shootSnap
+targetAir: true
+targetGround: true
+coolantMultiplier: 2.5
+shoot: {
+  shots: 4
+  shotDelay: 5
+}
+drawer: {
+  type: DrawTurret
+  parts: [
+    {
+      type: RegionPart
+      suffix: "-side-l"
+      under: true
+      progress: recoil
+      moveX: -1.5
+      moveY: -3.0
+    }
+    {
+      type: RegionPart
+      suffix: "-side-r"
+      under: true
+      progress: recoil
+      moveX: 1.5
+      moveY: -3.0
+    }
+  ]
+}
+ammoTypes: {
+  endore: {
+    type: BasicBulletType
+    speed: 6.0
+    damage: 14
+    lifetime: 32
+    width: 7
+    height: 10
+    ammoMultiplier: 3
+    frontColor: "ffffff"
+    backColor: "54988a"
+    trailColor: "54988a"
+    trailWidth: 1.5
+    trailLength: 6
+    shootEffect: shootSmall
+    smokeEffect: shootSmallSmoke
+  }
+  end-shard: {
+    type: BasicBulletType
+    speed: 7.5
+    damage: 24
+    lifetime: 27
+    width: 8
+    height: 12
+    ammoMultiplier: 4
+    pierce: true
+    pierceCap: 2
+    frontColor: "ffffff"
+    backColor: "6caea0"
+    trailColor: "6caea0"
+    trailWidth: 2.0
+    trailLength: 8
+    shootEffect: shootSmall
+    smokeEffect: shootSmallSmoke
+    hitEffect: hitBulletColor
+  }
+}
+consumes: {
+  power: 1.5
+  coolant: {
+    amount: 0.2
+    optional: true
+  }
+}
+requirements: [
+  endore/60
+  end-shard/25
+]
+category: turret
+alwaysUnlocked: true
