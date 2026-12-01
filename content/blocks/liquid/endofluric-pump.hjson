@@ -5,6 +5,8 @@ size: 2
 health: 220
 pumpAmount: 0.085
 liquidCapacity: 40
+ambientSound: loopHum
+ambientSoundVolume: 0.04
 hasPower: false
 requirements: [
   endore/25

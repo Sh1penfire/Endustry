@@ -10,6 +10,9 @@ itemCapacity: 10
 liquidCapacity: 20
 itemDuration: 120
 powerProduction: 5.5
+generateEffect: vapor
+ambientSound: loopHum
+ambientSoundVolume: 0.06
 consumes: {
   items: [
     endore/1

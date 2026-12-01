@@ -11,7 +11,7 @@ cooldownTime: 20
 heatColor: "6caea0"
 inaccuracy: 4
 rotateSpeed: 6
-shootSound: shootSnap
+shootSound: shootSalvo
 targetAir: true
 targetGround: true
 coolantMultiplier: 2.5

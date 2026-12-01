@@ -7,6 +7,9 @@ hasPower: true
 hasItems: true
 itemCapacity: 10
 craftTime: 60
+craftEffect: smeltsmoke
+ambientSound: loopMachine
+ambientSoundVolume: 0.06
 consumes: {
   power: 1.5
   items: [

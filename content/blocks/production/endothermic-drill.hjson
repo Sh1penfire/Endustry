@@ -8,6 +8,8 @@ drillTime: 240
 warmupSpeed: 0.02
 rotateSpeed: 3.5
 drawMineItem: true
+ambientSound: loopDrill
+ambientSoundVolume: 0.06
 hasPower: false
 hasLiquids: true
 liquidCapacity: 15
