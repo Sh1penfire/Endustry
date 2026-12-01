@@ -1,0 +1,14 @@
+type: LiquidBridge
+name: "Endospheric Bridge"
+description: "Transports liquids over terrain or other blocks across short gaps."
+health: 75
+range: 4
+liquidCapacity: 12
+fadeIn: false
+moveArrows: false
+requirements: [
+  endore/6
+]
+category: liquid
+research: endospheric-tube
+alwaysUnlocked: true

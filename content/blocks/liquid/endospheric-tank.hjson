@@ -1,0 +1,14 @@
+type: LiquidRouter
+name: "Endospheric Tank"
+description: "A large 3x3 pressurized reservoir for storing Endoflurin and other liquids."
+size: 3
+health: 360
+liquidCapacity: 1800
+solid: true
+requirements: [
+  endore/30
+  end-shard/10
+]
+category: liquid
+research: endospheric-router
+alwaysUnlocked: true

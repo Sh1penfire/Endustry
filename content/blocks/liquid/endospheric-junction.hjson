@@ -1,0 +1,11 @@
+type: LiquidJunction
+name: "Endospheric Junction"
+description: "Allows two Endospheric Tube lines to cross over each other without mixing fluids."
+health: 60
+solid: false
+requirements: [
+  endore/2
+]
+category: liquid
+research: endospheric-tube
+alwaysUnlocked: true

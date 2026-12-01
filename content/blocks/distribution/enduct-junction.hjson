@@ -1,0 +1,12 @@
+type: Junction
+name: "Enduct Junction"
+description: "Allows two Enduct Conveyor lines to cross over each other without mixing items."
+health: 60
+speed: 26
+capacity: 6
+requirements: [
+  endore/2
+]
+category: distribution
+research: enduct-conveyor
+alwaysUnlocked: true

@@ -1,0 +1,15 @@
+type: BufferedItemBridge
+name: "Enduct Bridge"
+description: "Transports items over terrain, liquids, or other blocks across short gaps."
+health: 75
+range: 4
+speed: 74
+bufferCapacity: 14
+fadeIn: false
+moveArrows: false
+requirements: [
+  endore/6
+]
+category: distribution
+research: enduct-conveyor
+alwaysUnlocked: true

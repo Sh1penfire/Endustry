@@ -1,0 +1,11 @@
+type: Router
+name: "Enduct Router"
+description: "Splits incoming items equally across three output directions."
+health: 60
+speed: 8
+requirements: [
+  endore/3
+]
+category: distribution
+research: enduct-conveyor
+alwaysUnlocked: true

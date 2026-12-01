@@ -1,0 +1,11 @@
+type: Conduit
+name: "Endospheric Tube"
+description: "An armored End-forged fluid conduit. Transports Endoflurin and other liquids cleanly."
+health: 75
+liquidCapacity: 12
+liquidPressure: 1.05
+requirements: [
+  endore/1
+]
+category: liquid
+alwaysUnlocked: true

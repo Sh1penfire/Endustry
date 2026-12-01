@@ -1,0 +1,12 @@
+type: Router
+name: "Enduct Distributor"
+description: "A 2x2 distribution hub that splits incoming items evenly across up to seven outputs."
+size: 2
+health: 120
+speed: 8
+requirements: [
+  endore/6
+]
+category: distribution
+research: enduct-router
+alwaysUnlocked: true

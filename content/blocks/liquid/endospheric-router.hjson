@@ -1,0 +1,12 @@
+type: LiquidRouter
+name: "Endospheric Router"
+description: "Distributes and balances incoming liquids across connected Endospheric Tubes."
+health: 60
+liquidCapacity: 20
+solid: false
+requirements: [
+  endore/3
+]
+category: liquid
+research: endospheric-tube
+alwaysUnlocked: true
