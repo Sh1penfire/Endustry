@@ -1,0 +1,14 @@
+type: PowerNode
+name: "End Node"
+description: "Transfers power between Endervine Generators and nearby Endustry machinery."
+size: 1
+health: 90
+maxNodes: 10
+laserRange: 6.5
+laserColor1: "81cbb9"
+laserColor2: "2d6e60"
+requirements: [
+  endore/2
+]
+category: power
+alwaysUnlocked: true
