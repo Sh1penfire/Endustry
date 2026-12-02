@@ -1,0 +1,21 @@
+type: CoreBlock
+name: "Core: End"
+description: "Primary command center for Endustry operations. Stores harvested End-dimension materials and deploys the starter builder unit."
+size: 3
+health: 1500
+itemCapacity: 4000
+// Temporary vanilla starter unit until Endaeospore is added
+unitType: "alpha"
+unitCapModifier: 8
+thrusterLength: 8.5
+isFirstTier: true
+requirements: [
+  endore/800
+  end-shard/200
+]
+category: effect
+research: {
+  root: true
+  name: "core-end"
+}
+alwaysUnlocked: true

@@ -127,10 +127,33 @@ function applyCustomIcons() {
     }
 }
 
+function setupCoreEnd() {
+    var core = getBlock("core-end");
+    if (core == null) return;
+
+    var CoreBuild = Packages.mindustry.world.blocks.storage.CoreBlock.CoreBuild;
+    core.buildType = prov(function() {
+        return extend(CoreBuild, core, {
+            draw: function() {
+                this.super$draw();
+                var glow = Core.atlas.find("endustry-core-end-glow");
+                if (glow != null && glow.found()) {
+                    Draw.blend(Blending.additive);
+                    Draw.alpha(0.45 + 0.35 * Math.abs(Math.sin(Time.time * 0.05)));
+                    Draw.rect(glow, this.x, this.y);
+                    Draw.blend();
+                    Draw.reset();
+                }
+            }
+        });
+    });
+}
+
 Events.on(EventType.ClientLoadEvent, cons(function(e) {
     try {
         setupEndofluricPump();
         setupEndervineGenerator();
+        setupCoreEnd();
         applyCustomIcons();
     } catch (err) {
         Log.err("[Endustry] Failed to setup custom blocks: " + err);
