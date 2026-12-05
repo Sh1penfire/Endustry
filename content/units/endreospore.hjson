@@ -1,0 +1,56 @@
+name: "Endreospore"
+description: "Starter End-dimension core unit. Equipped with turquoise void-mining beams, rapid construction emitters, and twin self-defense blasters."
+type: flying
+flying: true
+coreUnitDock: true
+isEnemy: false
+drawCell: true
+health: 220
+armor: 1
+speed: 3.4
+accel: 0.12
+drag: 0.05
+rotateSpeed: 15
+mineSpeed: 7.0
+mineTier: 1
+buildSpeed: 0.8
+itemCapacity: 40
+hitSize: 9
+engineOffset: 6.0
+engineSize: 2.0
+engineColor: "81cbb9"
+targetAir: true
+targetGround: true
+weapons: [
+  {
+    name: "endreospore-weapon"
+    x: 3.5
+    y: 1.5
+    mirror: true
+    reload: 16
+    alternate: true
+    rotate: true
+    rotateSpeed: 25
+    autoTarget: true
+    targetInterval: 15
+    targetSwitchInterval: 30
+    ejectEffect: none
+    shootSound: shootAlpha
+    bullet: {
+      type: BasicBulletType
+      speed: 4.5
+      damage: 14
+      lifetime: 40
+      width: 6.0
+      height: 8.5
+      buildingDamageMultiplier: 0.01
+      frontColor: "ffffff"
+      backColor: "81cbb9"
+      trailColor: "4dbba4"
+      trailWidth: 1.5
+      trailLength: 5
+      hitEffect: hitLaser
+      despawnEffect: hitLaser
+    }
+  }
+]

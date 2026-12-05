@@ -4,8 +4,7 @@ description: "Primary command center for Endustry operations. Stores harvested E
 size: 3
 health: 1500
 itemCapacity: 4000
-// Temporary vanilla starter unit until Endaeospore is added
-unitType: "alpha"
+unitType: "endreospore"
 unitCapModifier: 8
 thrusterLength: 8.5
 isFirstTier: true

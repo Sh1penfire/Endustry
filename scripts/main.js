@@ -159,3 +159,57 @@ Events.on(EventType.ClientLoadEvent, cons(function(e) {
         Log.err("[Endustry] Failed to setup custom blocks: " + err);
     }
 }));
+
+Events.run(Packages.mindustry.game.EventType.Trigger.draw, run(function() {
+    if (Vars.state == null || !Vars.state.isPlaying()) return;
+    try {
+        Groups.unit.each(cons(function(u) {
+            if (u != null && !u.dead && u.type != null && ("" + u.type.name) === "endustry-endreospore" && u.mining()) {
+                var mt = u.mineTile;
+                if (mt != null) {
+                    var ang = Angles.angle(u.x, u.y, mt.worldx(), mt.worldy());
+                    var sx = u.x + Angles.trnsx(ang, u.type.mineBeamOffset);
+                    var sy = u.y + Angles.trnsy(ang, u.type.mineBeamOffset);
+                    Draw.z(Layer.buildBeam + 1);
+                    Draw.color(Color.valueOf("4dbba4"), 1.0);
+                    Lines.stroke(5.5 + Math.abs(Math.sin(Time.time * 0.12)) * 1.2);
+                    Lines.line(sx, sy, mt.worldx(), mt.worldy());
+                    Fill.circle(sx, sy, 4.5);
+                    Fill.circle(mt.worldx(), mt.worldy(), 4.5);
+                    Draw.color(Color.valueOf("81cbb9"), 1.0);
+                    Lines.stroke(2.5);
+                    Lines.line(sx, sy, mt.worldx(), mt.worldy());
+                    Fill.circle(sx, sy, 2.5);
+                    Fill.circle(mt.worldx(), mt.worldy(), 2.5);
+                    Draw.reset();
+                }
+            }
+        }));
+    } catch (err) {}
+}));
+
+Events.run(Packages.mindustry.game.EventType.Trigger.update, run(function() {
+    if (Vars.state == null || !Vars.state.isPlaying()) return;
+    try {
+        Groups.unit.each(cons(function(u) {
+            if (u == null || u.dead || u.type == null) return;
+            if (("" + u.type.name) !== "endustry-endreospore") return;
+            if (!u.isPlayer() || u.isShooting) return;
+
+            var target = Units.closestTarget(u.team, u.x, u.y, 180, boolf(function(e) {
+                return e != null && !e.dead;
+            }), boolf(function(b) {
+                return b != null && b.isValid();
+            }));
+
+            if (target != null && u.mounts != null) {
+                var tx = target.x;
+                var ty = target.y;
+                u.aim(tx, ty);
+                for (var m = 0; m < u.mounts.length; m++) {
+                    u.mounts[m].shoot = true;
+                }
+            }
+        }));
+    } catch (err) {}
+}));
