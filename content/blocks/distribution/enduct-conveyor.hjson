@@ -4,6 +4,10 @@ description: "An armored End-forged transport duct combining Erekir-style void-p
 health: 75
 speed: 0.06
 displayedSpeed: 8.4
+
+junctionReplacement: enduct-junction
+bridgeReplacement: enduct-bridge
+
 # Placeholder unlock until Core: End is added
 requirements: [
   endore/1
